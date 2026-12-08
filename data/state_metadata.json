@@ -1,0 +1,92 @@
+{
+  "Uttar Pradesh": {
+    "pop_m": 235.7,
+    "urban_pct": 22.3,
+    "police_per_lakh": 138,
+    "literacy_pct": 67.7
+  },
+  "Maharashtra": {
+    "pop_m": 128.0,
+    "urban_pct": 45.2,
+    "police_per_lakh": 168,
+    "literacy_pct": 82.3
+  },
+  "Madhya Pradesh": {
+    "pop_m": 85.8,
+    "urban_pct": 27.6,
+    "police_per_lakh": 145,
+    "literacy_pct": 69.3
+  },
+  "Bihar": {
+    "pop_m": 129.7,
+    "urban_pct": 11.3,
+    "police_per_lakh": 95,
+    "literacy_pct": 61.8
+  },
+  "Rajasthan": {
+    "pop_m": 80.0,
+    "urban_pct": 24.9,
+    "police_per_lakh": 152,
+    "literacy_pct": 66.1
+  },
+  "West Bengal": {
+    "pop_m": 100.2,
+    "urban_pct": 31.9,
+    "police_per_lakh": 141,
+    "literacy_pct": 77.1
+  },
+  "Karnataka": {
+    "pop_m": 68.4,
+    "urban_pct": 38.7,
+    "police_per_lakh": 172,
+    "literacy_pct": 75.4
+  },
+  "Tamil Nadu": {
+    "pop_m": 78.1,
+    "urban_pct": 48.4,
+    "police_per_lakh": 178,
+    "literacy_pct": 80.1
+  },
+  "Gujarat": {
+    "pop_m": 68.9,
+    "urban_pct": 42.6,
+    "police_per_lakh": 155,
+    "literacy_pct": 78.0
+  },
+  "Delhi": {
+    "pop_m": 20.0,
+    "urban_pct": 97.5,
+    "police_per_lakh": 420,
+    "literacy_pct": 86.2
+  },
+  "Kerala": {
+    "pop_m": 35.6,
+    "urban_pct": 47.7,
+    "police_per_lakh": 198,
+    "literacy_pct": 94.0
+  },
+  "Punjab": {
+    "pop_m": 30.7,
+    "urban_pct": 37.5,
+    "police_per_lakh": 175,
+    "literacy_pct": 75.8
+  },
+  "Haryana": {
+    "pop_m": 29.2,
+    "urban_pct": 34.9,
+    "police_per_lakh": 162,
+    "literacy_pct": 75.6
+  },
+  "Telangana": {
+    "pop_m": 38.2,
+    "urban_pct": 38.9,
+    "police_per_lakh": 181,
+    "literacy_pct": 66.5
+  },
+  "Assam": {
+    "pop_m": 35.6,
+    "urban_pct": 14.1,
+    "police_per_lakh": 132,
+    "literacy_pct": 72.2
+  }
+}

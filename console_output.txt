@@ -1,0 +1,187 @@
+Generated rows: 1200
+
+
+Loaded rows: 1210 | columns: ['state', 'year', 'category', 'modus_operandi', 'cases_registered', 'cases_chargesheeted', 'arrests', 'recovery_rate_pct', 'digital_share_pct', 'pop_m', 'urban_pct', 'police_per_lakh', 'literacy_pct']
+Merge check - unmatched states: 0
+
+Missing value % per column:
+  cases_registered: 5.79%
+  cases_chargesheeted: 6.36%
+  arrests: 5.45%
+  recovery_rate_pct: 6.36%
+  digital_share_pct: 6.03%
+Exact duplicate rows: 8
+Rows sharing a (state, year, category, modus) key (incl. conflicts): 20
+Out-of-range values (negative / pct > 100): 0
+
+
+After dedupe: 1200 rows (removed 10)
+Outliers in cases_registered: Z-score>3 -> 12, Tukey IQR fences -> 81
+  IQR fences: [-16278, 44938]
+Winsorised 16 values at per-category 99th percentiles:
+  Assault: cap = 49977
+  Burglary: cap = 60582
+  Cybercrime: cap = 82137
+  Fraud/Cheating: cap = 97961
+  Kidnapping: cap = 27374
+  NDPS/Drug-related: cap = 52370
+  Robbery: cap = 18554
+  Theft: cap = 107210
+
+Imputation comparison (mean absolute difference vs trend-aware fill):
+  cases_registered: trend-aware fill, MAD(kNN vs trend-aware)=3549.96 on 69 imputed cells
+  recovery_rate_pct: trend-aware fill, MAD(kNN vs trend-aware)=7.55 on 76 imputed cells
+  digital_share_pct: trend-aware fill, MAD(kNN vs trend-aware)=13.22 on 73 imputed cells
+Removed 1 internally inconsistent record(s): cases_chargesheeted > cases_registered
+Ratio-imputed cases_chargesheeted: 76 cells, arrests: 66 cells
+
+Equal-frequency bins of cases_registered (noise smoothing):
+cases_bin
+Very Low     240
+Low          240
+Medium       239
+High         240
+Very High    240
+
+Charge-sheeting rate: mean=0.718, min=0.565, max=0.888
+
+Pearson correlation with digital_share_pct:
+digital_share_pct      1.000
+year                   0.644
+cases_registered       0.210
+arrests                0.202
+cases_chargesheeted    0.202
+pop_m                  0.007
+police_per_lakh       -0.002
+urban_pct             -0.003
+literacy_pct          -0.004
+recovery_rate_pct     -0.291
+
+Chi-square test (category x modus_operandi): chi2=1200.9, dof=28, p=3.648e-235
+
+
+Leakage-free pipeline (RandomForest classifier, 80/20, seed 12413005):
+  Target: digital_share_pct > median (35.8%)
+  Train accuracy = 0.938 | Test accuracy = 0.921
+  Confusion matrix (test):
+[[110  10]
+ [  9 111]]
+  Top 5 features:
+    year: 0.445
+    category_Cybercrime: 0.132
+    recovery_rate_pct: 0.070
+    modus_operandi_Physical: 0.059
+    category_Fraud/Cheating: 0.050
+
+
+PCA explained variance ratio (first 5): [0.427, 0.202, 0.154, 0.101, 0.048]
+  Cumulative (PC1-PC3): 0.782
+k-Means (k=4) cluster sizes: {0: 480, 1: 78, 2: 504, 3: 137}
+Stratified 20% sample: 240 rows; per-category counts:
+category
+Assault              30
+Burglary             30
+Cybercrime           30
+Fraud/Cheating       30
+Kidnapping           30
+NDPS/Drug-related    30
+Robbery              30
+Theft                30
+
+Scaling comparison on cases_registered (raw, with outliers):
+  MinMax: min=0.000 max=1.000 IQR=0.026
+  Robust: min=-0.75 max=37.87 IQR=1.00
+
+Supervised discretisation (depth-2 tree on charge_sheeting_rate):
+|--- cases_registered <= 7760.50
+|   |--- cases_registered <= 7741.00
+|   |   |--- value: [0.72]
+|   |--- cases_registered >  7741.00
+|   |   |--- value: [0.84]
+|--- cases_registered >  7760.50
+|   |--- cases_registered <= 8180.50
+|   |   |--- value: [0.68]
+|   |--- cases_registered >  8180.50
+|   |   |--- value: [0.72]
+
+
+
+--- OLAP ---
+Roll-up (state x year totals), head:
+state  year
+Assam  2014    50575.000000
+       2015    54562.000000
+       2016    52343.000000
+       2017    58876.080752
+       2018    60303.000000
+       2019    63052.390180
+
+Drill-down (Uttar Pradesh, 2023, by category):
+category
+Theft                103967.00
+Fraud/Cheating        97961.00
+Cybercrime            82136.74
+Burglary              60582.32
+NDPS/Drug-related     52370.24
+Assault               48268.00
+Kidnapping            27373.75
+Robbery               16498.00
+
+Slice (Delhi, all years):
+year
+2014     27725.000000
+2015     29661.000000
+2016     30260.586490
+2017     31615.790677
+2018     35157.000000
+2019     35980.616330
+2020     36484.000000
+2021    112143.000000
+2022     38079.000000
+2023     46620.000000
+
+Dice (Cybercrime, 2020-2023):
+year
+2020    359738.000000
+2021    490189.740000
+2022    485872.173706
+2023    559532.072736
+
+Pivot (state x year, totals) - first 5 states:
+year              2014           2015           2016           2017      2018           2019           2020           2021          2022           2023
+state                                                                                                                                                  
+Assam     50575.000000   54562.000000   52343.000000   58876.080752   60303.0   63052.390180   66072.000000   72130.442573  117513.97000   81598.000000
+Bihar    179079.314817  194414.441148  200923.000000  201202.236472  219426.0  230445.000000  248494.000000  265493.000000  284074.75670  294312.332736
+Delhi     27725.000000   29661.000000   30260.586490   31615.790677   35157.0   35980.616330   36484.000000  112143.000000   38079.00000   46620.000000
+Gujarat   95809.756946  102593.420144  105631.458296  103649.710288  116890.0  118452.410717  132810.215898  138356.000000  147496.00000  161523.000000
+Haryana   39603.000000   43707.000000   44587.197119   45402.000000   49958.0   53740.000000   55508.715982   58399.000000   61216.03403   67063.000000
+
+
+One-Way ANOVA (digital_share_pct by modus_operandi): F = 103.69, p = 7.645e-76
+Group means (digital_share_pct):
+modus_operandi
+Digital/Online        52.4
+Impersonation         47.6
+Organised             34.3
+Physical              29.3
+Social engineering    51.1
+
+results.json written.
+
+  figure: fig1_hist_cases.png
+
+  figure: fig2_ecdf_digital.png
+
+  figure: fig3_box_violin_modus.png
+
+  figure: fig4_corr_heatmap.png
+
+  figure: fig5_trends.png
+
+  figure: fig6_state_totals.png
+
+  figure: fig7_category_totals.png
+
+  figure: dashboard.png
+
+DONE - all figures written.

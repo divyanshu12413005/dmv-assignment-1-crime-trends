@@ -1,0 +1,14 @@
+{
+ "1. Problem Formulation & Hypothesis": 3,
+ "2. Dataset & Veracity Audit": 3,
+ "3. Methodology": 5,
+ "4. Preprocessing & Leakage-Free Pipeline": 5,
+ "5. Reduction & Transformation": 7,
+ "6. OLAP Analysis": 8,
+ "7. Visualisation & Hypothesis Testing": 9,
+ "8. Executive Dashboard & Key Findings": 11,
+ "9. Conclusion & Proposed Framework": 12,
+ "References": 13,
+ "Appendix A: Python Source Code": 14,
+ "Appendix B: Console Output": 15
+}

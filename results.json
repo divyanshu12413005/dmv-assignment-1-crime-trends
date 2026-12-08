@@ -1,0 +1,347 @@
+{
+    "rows_generated": 1210,
+    "years": "2014-2023",
+    "n_states": 15,
+    "n_categories": 8,
+    "missing_pct": {
+        "cases_registered": 5.79,
+        "cases_chargesheeted": 6.36,
+        "arrests": 5.45,
+        "recovery_rate_pct": 6.36,
+        "digital_share_pct": 6.03
+    },
+    "missing_overall_pct": 6.0,
+    "dup_exact": 8,
+    "conflict_key_rows": 20,
+    "range_violations": 0,
+    "rows_after_dedupe": 1200,
+    "rows_removed_dedupe": 10,
+    "outlier_zscore": 12,
+    "outlier_iqr": 81,
+    "iqr_fences": [
+        -16277.5,
+        44938.5
+    ],
+    "winsorised_n": 16,
+    "winsor_caps": {
+        "Assault": 49977.0,
+        "Burglary": 60582.3,
+        "Cybercrime": 82136.7,
+        "Fraud/Cheating": 97961.0,
+        "Kidnapping": 27373.8,
+        "NDPS/Drug-related": 52370.2,
+        "Robbery": 18554.4,
+        "Theft": 107210.1
+    },
+    "growth_cyber": 1.189,
+    "growth_theft": 1.02,
+    "imputation_mad": {
+        "cases_registered": 3549.96,
+        "recovery_rate_pct": 7.55,
+        "digital_share_pct": 13.22
+    },
+    "medians": {
+        "cases_registered": 12782.0,
+        "recovery_rate_pct": 29.4,
+        "digital_share_pct": 35.6
+    },
+    "rows_removed_inconsistent": 1,
+    "ratio_imputed_chargesheeted": 76,
+    "ratio_imputed_arrests": 66,
+    "rows_after_cleaning": 1199,
+    "bins": {
+        "Very Low": 240,
+        "Low": 240,
+        "Medium": 239,
+        "High": 240,
+        "Very High": 240
+    },
+    "bin_edges": [
+        1302.0,
+        5822.2,
+        9335.6,
+        15321.1,
+        25927.8,
+        107210.1
+    ],
+    "csr_mean": 0.718,
+    "csr_min": 0.565,
+    "csr_max": 0.888,
+    "total_cases": 20958209,
+    "total_chargesheeted": 15041320,
+    "overall_csr": 0.718,
+    "corr_digital": {
+        "digital_share_pct": 1.0,
+        "year": 0.644,
+        "cases_registered": 0.21,
+        "arrests": 0.202,
+        "cases_chargesheeted": 0.202,
+        "pop_m": 0.007,
+        "police_per_lakh": -0.002,
+        "urban_pct": -0.003,
+        "literacy_pct": -0.004,
+        "recovery_rate_pct": -0.291
+    },
+    "corr_cases_digital": 0.21,
+    "corr_year_digital": 0.644,
+    "chi2": 1200.9,
+    "chi2_dof": 28,
+    "chi2_p": 3.6480093967341155e-235,
+    "model": "RandomForestClassifier (200 trees, max_depth=8) in leakage-free Pipeline",
+    "target": "digital_share_pct > median (35.8%)",
+    "acc_train": 0.938,
+    "acc_test": 0.921,
+    "confusion_matrix": [
+        [
+            110,
+            10
+        ],
+        [
+            9,
+            111
+        ]
+    ],
+    "n_train": 959,
+    "n_test": 240,
+    "digital_median": 35.8,
+    "top_features": [
+        [
+            "year",
+            0.445
+        ],
+        [
+            "category_Cybercrime",
+            0.132
+        ],
+        [
+            "recovery_rate_pct",
+            0.07
+        ],
+        [
+            "modus_operandi_Physical",
+            0.059
+        ],
+        [
+            "category_Fraud/Cheating",
+            0.05
+        ]
+    ],
+    "pca_evr": [
+        0.427,
+        0.202,
+        0.154,
+        0.101,
+        0.048
+    ],
+    "pca_cum3": 0.782,
+    "pca_pc1_top": [
+        [
+            "cases_registered",
+            0.437
+        ],
+        [
+            "cases_chargesheeted",
+            0.436
+        ],
+        [
+            "arrests",
+            0.434
+        ]
+    ],
+    "kmeans_sizes": {
+        "0": 137,
+        "1": 504,
+        "2": 480,
+        "3": 78
+    },
+    "kmeans_inertia": 5953.0,
+    "kmeans_centre_digital": [
+        0.36,
+        -0.75,
+        0.68,
+        -0.05
+    ],
+    "strat_sample_n": 240,
+    "strat_counts": {
+        "Assault": 30,
+        "Burglary": 30,
+        "Cybercrime": 30,
+        "Fraud/Cheating": 30,
+        "Kidnapping": 30,
+        "NDPS/Drug-related": 30,
+        "Robbery": 30,
+        "Theft": 30
+    },
+    "minmax": [
+        0.0,
+        1.0,
+        0.026
+    ],
+    "robust": [
+        -0.75,
+        37.87,
+        1.0
+    ],
+    "tree_thresholds": [
+        7741.0,
+        7760.5,
+        8180.5
+    ],
+    "tree_text": "|--- cases_registered <= 7760.50\n|   |--- cases_registered <= 7741.00\n|   |   |--- value: [0.72]\n|   |--- cases_registered >  7741.00\n|   |   |--- value: [0.84]\n|--- cases_registered >  7760.50\n|   |--- cases_registered <= 8180.50\n|   |   |--- value: [0.68]\n|   |--- cases_registered >  8180.50\n|   |   |--- value: [0.72]\n",
+    "olap": {
+        "rollup_up_2023": 489157,
+        "rollup_delhi_2014": 27725,
+        "drill_up_2023": {
+            "Theft": 103967,
+            "Fraud/Cheating": 97960,
+            "Cybercrime": 82136,
+            "Burglary": 60582,
+            "NDPS/Drug-related": 52370,
+            "Assault": 48268,
+            "Kidnapping": 27373,
+            "Robbery": 16498
+        },
+        "slice_delhi": {
+            "2014": 27725,
+            "2015": 29661,
+            "2016": 30260,
+            "2017": 31615,
+            "2018": 35157,
+            "2019": 35980,
+            "2020": 36484,
+            "2021": 112143,
+            "2022": 38079,
+            "2023": 46620
+        },
+        "dice_cyber": {
+            "2020": 359738,
+            "2021": 490189,
+            "2022": 485872,
+            "2023": 559532
+        },
+        "pivot_up": {
+            "2014": 325383,
+            "2015": 359067,
+            "2016": 370028,
+            "2017": 361435,
+            "2018": 409491,
+            "2019": 426201,
+            "2020": 440440,
+            "2021": 474578,
+            "2022": 497577,
+            "2023": 489157
+        }
+    },
+    "cyber_2014": 130305,
+    "cyber_2023": 559532,
+    "cyber_growth_x": 4.29,
+    "anova_f": 103.69,
+    "anova_p": 7.645354506537943e-76,
+    "means_mo": {
+        "Digital/Online": 52.4,
+        "Impersonation": 47.6,
+        "Organised": 34.3,
+        "Physical": 29.3,
+        "Social engineering": 51.1
+    },
+    "yearly": [
+        {
+            "year": 2014,
+            "total": 1632869,
+            "digital": 17.8,
+            "cyber": 130305
+        },
+        {
+            "year": 2015,
+            "total": 1741544,
+            "digital": 22.4,
+            "cyber": 159680
+        },
+        {
+            "year": 2016,
+            "total": 1842929,
+            "digital": 26.6,
+            "cyber": 180797
+        },
+        {
+            "year": 2017,
+            "total": 1835795,
+            "digital": 30.2,
+            "cyber": 202889
+        },
+        {
+            "year": 2018,
+            "total": 1982232,
+            "digital": 35.1,
+            "cyber": 256427
+        },
+        {
+            "year": 2019,
+            "total": 2085117,
+            "digital": 38.9,
+            "cyber": 306969
+        },
+        {
+            "year": 2020,
+            "total": 2195082,
+            "digital": 43.3,
+            "cyber": 359738
+        },
+        {
+            "year": 2021,
+            "total": 2489942,
+            "digital": 47.8,
+            "cyber": 490189
+        },
+        {
+            "year": 2022,
+            "total": 2524235,
+            "digital": 52.4,
+            "cyber": 485872
+        },
+        {
+            "year": 2023,
+            "total": 2628459,
+            "digital": 55.3,
+            "cyber": 559532
+        }
+    ],
+    "digital_2014": 17.8,
+    "digital_2023": 55.3,
+    "state_totals": {
+        "Uttar Pradesh": 4153361,
+        "Bihar": 2317864,
+        "Maharashtra": 2283692,
+        "West Bengal": 1804174,
+        "Madhya Pradesh": 1529137,
+        "Tamil Nadu": 1477289,
+        "Rajasthan": 1429000,
+        "Karnataka": 1223304,
+        "Gujarat": 1223211,
+        "Assam": 677025,
+        "Kerala": 675133,
+        "Telangana": 669212,
+        "Punjab": 552892,
+        "Haryana": 519183,
+        "Delhi": 423725
+    },
+    "cat_totals": {
+        "Theft": 5027397,
+        "Fraud/Cheating": 3533590,
+        "Cybercrime": 3132400,
+        "Burglary": 2732282,
+        "Assault": 2191018,
+        "NDPS/Drug-related": 2187553,
+        "Kidnapping": 1298411,
+        "Robbery": 855554
+    },
+    "mo_totals": {
+        "Physical": 9759067,
+        "Organised": 3684506,
+        "Digital/Online": 3477149,
+        "Social engineering": 2171353,
+        "Impersonation": 1866132
+    },
+    "digital_overall_mean": 37.0,
+    "digital_overall_median": 35.8
+}
